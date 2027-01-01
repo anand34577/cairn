@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cairn architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [1224, 590],
+    "legend": { "mode": "hidden" },
+    "views": [
+      { "id": "do-something", "label": "Doing something for you", "focus": ["you", "channels", "engine", "gate", "hands", "world"], "note": "Every outside action passes the Gate. There is no second path." },
+      { "id": "thinking", "label": "Asking the AI", "focus": ["engine", "gate", "brain", "models"], "note": "Model calls pass the Gate too: they cost money and send data out." },
+      { "id": "proving", "label": "Proving it happened", "focus": ["hands", "proof", "engine", "store", "story", "you"], "note": "Plain code decides whether a step is done, then the story page shows it." }
+    ]
+  },
+  "components": [
+    { "id": "story", "type": "frontend", "label": "Web page", "sublabel": "Story, agents, cost", "pos": [232, 70], "size": [136, 72] },
+    { "id": "store", "type": "database", "label": "Store", "sublabel": "SQLite, PostgreSQL", "pos": [440, 70], "size": [136, 72] },
+    { "id": "brain", "type": "backend", "label": "Brain", "sublabel": "One model interface", "pos": [856, 70], "size": [136, 72] },
+    { "id": "models", "type": "external", "label": "AI models", "sublabel": "Cloud or local", "pos": [1064, 70], "size": [136, 72] },
+    { "id": "you", "type": "external", "label": "You", "sublabel": "Page, phone, email", "pos": [24, 260], "size": [136, 72] },
+    { "id": "channels", "type": "messagebus", "label": "Channels", "sublabel": "Telegram, email", "pos": [232, 260], "size": [136, 72] },
+    { "id": "engine", "type": "backend", "label": "Engine", "sublabel": "Agents and teams", "pos": [440, 260], "size": [136, 72] },
+    { "id": "gate", "type": "security", "label": "The Gate", "sublabel": "Allow, ask, refuse", "pos": [648, 260], "size": [136, 72] },
+    { "id": "hands", "type": "backend", "label": "Hands", "sublabel": "Files, web, MCP", "pos": [856, 260], "size": [136, 72] },
+    { "id": "world", "type": "external", "label": "Your services", "sublabel": "Accounts, websites", "pos": [1064, 260], "size": [136, 72] },
+    { "id": "jobs", "type": "backend", "label": "Jobs", "sublabel": "Timed or watching", "pos": [232, 450], "size": [136, 72] },
+    { "id": "proof", "type": "security", "label": "Proof", "sublabel": "Did it happen?", "pos": [648, 450], "size": [136, 72] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Cairn: one program on your computer", "wraps": ["story", "store", "brain", "channels", "engine", "gate", "hands", "jobs", "proof"], "pad": 24 }
+  ],
+  "connections": [
+    { "id": "you-channels", "from": "you", "to": "channels", "label": "ask", "variant": "emphasis" },
+    { "id": "channels-engine", "from": "channels", "to": "engine", "label": "task", "variant": "emphasis" },
+    { "id": "engine-gate", "from": "engine", "to": "gate", "label": "may I?", "variant": "emphasis" },
+    { "id": "gate-hands", "from": "gate", "to": "hands", "label": "yes", "variant": "emphasis" },
+    { "id": "hands-world", "from": "hands", "to": "world", "label": "act", "variant": "emphasis" },
+    { "id": "gate-brain", "from": "gate", "to": "brain", "label": "within budget", "fromSide": "top", "toSide": "left" },
+    { "id": "brain-models", "from": "brain", "to": "models", "label": "prompt" },
+    { "id": "hands-proof", "from": "hands", "to": "proof", "label": "result", "variant": "security", "fromSide": "bottom", "toSide": "right" },
+    { "id": "proof-engine", "from": "proof", "to": "engine", "label": "checked or not", "labelDx": 54, "variant": "security", "fromSide": "left", "toSide": "bottom" },
+    { "id": "jobs-engine", "from": "jobs", "to": "engine", "label": "job is due", "labelDx": -44, "variant": "dashed", "fromSide": "right", "toSide": "bottom" },
+    { "id": "engine-store", "from": "engine", "to": "store", "label": "save step", "fromSide": "top", "toSide": "bottom" },
+    { "id": "store-story", "from": "store", "to": "story", "label": "read" },
+    { "id": "story-you", "from": "story", "to": "you", "label": "shows", "fromSide": "left", "toSide": "top" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "One gate", "items": ["Checks permission, cost and destination", "If unsure, it asks you in the same chat"] },
+    { "dot": "emerald", "title": "The program judges", "items": ["The AI proposes; plain code decides", "Unproven work is marked Not checked"] },
+    { "dot": "slate", "title": "Safe after a crash", "items": ["Saves \"about to send\" before sending", "Never repeats an action silently"] }
+  ]
+}

@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* Granite greys, and the blue paint used to mark trails.
+   Green, amber and red are kept for results. */
+:root {
+  --page: #eef0f1; --card: #ffffff; --sunk: #e3e7e8; --ink: #1b2225; --soft: #55626a; --line: #d0d7da; --edge: #7c8a91;
+  --mark: #1f5fa8; --mark-ink: #ffffff; --mark-wash: #dfeaf6;
+  --good: #1d6b45; --warn: #855200; --bad: #ab2f26;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #13181a; --card: #1c2326; --sunk: #242d31; --ink: #e7ecee; --soft: #a3b0b6; --line: #333f44; --edge: #71818a;
+    --mark: #82b5ee; --mark-ink: #0e1a28; --mark-wash: #1d3046;
+    --good: #79cda0; --warn: #e5b45c; --bad: #f29488;
+  }
+}
+@theme inline {
+  --color-page: var(--page); --color-card: var(--card); --color-sunk: var(--sunk); --color-ink: var(--ink); --color-soft: var(--soft);
+  --color-line: var(--line); --color-edge: var(--edge); --color-mark: var(--mark); --color-mark-ink: var(--mark-ink); --color-mark-wash: var(--mark-wash);
+  --color-good: var(--good); --color-warn: var(--warn); --color-bad: var(--bad);
+  --font-sans: system-ui, 'Segoe UI', 'Nirmala UI', 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@layer base {
+  html { background: var(--page); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; }
+  html, body, #root { height: 100%; }
+  h1 { font-size: 1.625rem; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { font-size: 1.0625rem; font-weight: 650; }
+  :lang(hi) h1 { letter-spacing: 0; line-height: 1.45; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  p { text-wrap: pretty; }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.375rem 1rem; border-radius: 0.625rem; border: 1px solid var(--edge); background: var(--card); font-weight: 550; }
+  .btn:hover:not(:disabled) { background: var(--sunk); }
+  .btn-main { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); }
+  .btn-main:hover:not(:disabled) { background: color-mix(in oklab, var(--mark) 88%, var(--ink)); }
+  .btn-quiet { border-color: transparent; background: transparent; color: var(--mark); padding-inline: 0.625rem; }
+  .field { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border-radius: 0.625rem; border: 1px solid var(--edge); background: var(--card); color: var(--ink); }
+  .field:disabled { background: var(--sunk); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 0.875rem; }
+  .link { color: var(--mark); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .answer > * + * { margin-top: 0.75rem; }
+  .answer h1, .answer h2, .answer h3, .answer h4 { font-size: 1.0625rem; font-weight: 650; letter-spacing: 0; margin-top: 1.25rem; }
+  .answer ul { list-style: disc; padding-inline-start: 1.375rem; }
+  .answer ol { list-style: decimal; padding-inline-start: 1.625rem; }
+  .answer li + li { margin-top: 0.25rem; }
+  .answer a { color: var(--mark); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .answer blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 0.875rem; color: var(--soft); }
+  .answer code { font-family: var(--font-mono); font-size: 0.9em; background: var(--sunk); border-radius: 0.25rem; padding: 0.1em 0.3em; }
+  .answer pre { background: var(--sunk); border-radius: 0.625rem; padding: 0.875rem; overflow-x: auto; }
+  .answer pre code { background: none; padding: 0; }
+  .answer .table { overflow-x: auto; }
+  .answer th, .answer td { border-bottom: 1px solid var(--line); padding: 0.375rem 1rem 0.375rem 0; text-align: start; vertical-align: top; }
+  .answer hr { border-color: var(--line); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .settle { animation: settle 0.9s ease-in-out infinite alternate; }
+  .settle:nth-child(2) { animation-delay: 0.15s; }
+  .settle:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes settle { from { opacity: 0.35; } to { opacity: 1; } }
+}

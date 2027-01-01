@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+internal/web/page/** -diff linguist-generated
+docs/diagrams/*.html linguist-generated

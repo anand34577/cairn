@@ -1,0 +1,13 @@
+/* The look of Cairn's pictures: granite, and the blue paint of trail marks.
+   Each stone is one step of a task, the newest on top, as in the product. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap');
+:root { --ground: #e9ecee; --ink: #1b2225; --soft: #4d5a61; --stone: #1f5fa8; --on: #ffffff; --quiet: #c9d5e2; --good: #1d6b45; --line: #ccd4d8; }
+.dark { --ground: #13181a; --ink: #eef2f4; --soft: #a3b0b6; --stone: #82b5ee; --on: #0e1a28; --quiet: #2b4059; --good: #79cda0; --line: #2c373c; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; position: relative; }
+h1 { font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: -0.012em; line-height: 0.95; }
+.stones { display: flex; flex-direction: column; align-items: center; }
+.stone { background: var(--stone); color: var(--on); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 0.7em; white-space: nowrap; font-weight: 600; position: relative; }
+.stone small { font-size: 0.82em; font-weight: 400; opacity: 0.85; }
+.stone.ask { background: var(--ground); color: var(--ink); box-shadow: inset 0 0 0 3px var(--stone); }
+.ground { position: absolute; height: 3px; background: var(--line); }
